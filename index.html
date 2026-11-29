@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en" class="dark h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>YOUNOVA — Your AI. Your Universe.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#000000',       /* Deep Black Canvas */
+                            surface: '#060B19',     /* Dark Navy Glass Surface */
+                            surfaceLight: '#0B152C',/* Elevated Navy Surface */
+                            border: 'rgba(56, 189, 248, 0.22)',
+                            primary: '#2563EB',     /* Electric Royal Blue */
+                            bright: '#38BDF8',      /* Luminous Cyan-Blue Highlight */
+                            deep: '#071330',        /* Deep Abyssal Navy */
+                            text: '#F8FAFC',
+                            muted: '#94A3B8'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Inter & JetBrains Mono Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Marked.js for Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <!-- Highlight.js for Code Syntax -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    
+    <!-- KaTeX for Math, Physics & Chemistry Formulas/Symbols -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #F8FAFC;
+            overflow: hidden;
+        }
+
+        /* Deep Black Canvas with Smooth Dark Navy & Electric-Blue Ambient Gradients */
+        .blue-glass-canvas {
+            background-color: #000000;
+            background-image: 
+                radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.22) 0%, rgba(29, 78, 216, 0.13) 25%, rgba(4, 10, 26, 0.35) 46%, rgba(0, 0, 0, 0.98) 72%),
+                radial-gradient(ellipse 135% 58% at 50% 106%, rgba(125, 211, 252, 0.48) 0%, rgba(59, 130, 246, 0.36) 28%, rgba(29, 78, 216, 0.22) 52%, rgba(8, 22, 58, 0.1) 70%, rgba(0, 0, 0, 0) 88%);
+            background-position: center center, center bottom;
+            background-repeat: no-repeat;
+        }
+
+        /* Glassmorphism Surface Cards */
+        .glass-card {
+            background: linear-gradient(155deg, rgba(13, 27, 58, 0.62), rgba(5, 10, 24, 0.78));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            border-top: 1px solid rgba(147, 197, 253, 0.42);
+            box-shadow: 
+                0 12px 32px rgba(0, 0, 0, 0.75),
+                inset 0 1px 1px rgba(186, 230, 253, 0.18);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(155deg, rgba(20, 42, 88, 0.72), rgba(8, 16, 38, 0.85));
+            border-color: rgba(56, 189, 248, 0.45);
+            border-top-color: rgba(186, 230, 253, 0.75);
+            box-shadow: 
+                0 16px 36px rgba(0, 0, 0, 0.85),
+                0 0 24px rgba(37, 99, 235, 0.24),
+                inset 0 1px 2px rgba(224, 242, 254, 0.3);
+        }
+
+        .glass-card:active {
+            transform: translateY(0px) scale(0.985);
+        }
+
+        /* Glassmorphic Top Navigation & Floating Panels */
+        .glass-panel {
+            background: linear-gradient(180deg, rgba(10, 22, 48, 0.68), rgba(5, 11, 26, 0.78));
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-top: 1px solid rgba(147, 197, 253, 0.38);
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 rgba(186, 230, 253, 0.16);
+        }
+
+        /* Luminous Electric-Blue Primary Button */
+        .blue-btn-primary {
+            background: linear-gradient(135deg, #38BDF8 0%, #2563EB 55%, #1D4ED8 100%);
+            border-radius: 9999px;
+            border: 1px solid rgba(186, 230, 253, 0.35);
+            border-top: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 
+                0 6px 20px rgba(37, 99, 235, 0.45),
+                inset 0 1px 2px rgba(255, 255, 255, 0.45);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .blue-btn-primary:hover {
+            transform: translateY(-1.5px) scale(1.02);
+            background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 50%, #2563EB 100%);
+            box-shadow: 
+                0 8px 26px rgba(56, 189, 248, 0.55),
+                inset 0 1px 3px rgba(255, 255, 255, 0.6);
+        }
+
+        .blue-btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        /* Translucent Blue Glass Icon Pill */
+        .glass-icon-box {
+            background: linear-gradient(145deg, rgba(15, 32, 68, 0.72), rgba(7, 15, 34, 0.82));
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-top: 1px solid rgba(147, 197, 253, 0.42);
+            box-shadow: 
+                0 4px 14px rgba(0, 0, 0, 0.65),
+                inset 0 1px 1px rgba(186, 230, 253, 0.16);
+        }
+
+        /* Large Translucent Blue Glass Composer Well (Inspired by Reference #2) */
+        .glass-input-well {
+            background: linear-gradient(180deg, rgba(30, 64, 145, 0.42) 0%, rgba(59, 130, 246, 0.34) 100%);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border-radius: 9999px;
+            border: 1px solid rgba(147, 197, 253, 0.38);
+            border-top: 1.5px solid rgba(224, 242, 254, 0.62);
+            box-shadow: 
+                0 14px 40px rgba(0, 0, 0, 0.72),
+                0 0 42px rgba(59, 130, 246, 0.32),
+                inset 0 1px 2px rgba(255, 255, 255, 0.35),
+                inset 0 -8px 22px rgba(96, 165, 250, 0.28);
+            transition: all 0.3s ease;
+        }
+
+        .glass-input-well:focus-within {
+            border-color: rgba(125, 211, 252, 0.78);
+            border-top-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 
+                0 16px 44px rgba(0, 0, 0, 0.85),
+                0 0 48px rgba(56, 189, 248, 0.42),
+                inset 0 1px 3px rgba(255, 255, 255, 0.45);
+        }
+
+        .glass-modal-field {
+            background: linear-gradient(180deg, rgba(16, 36, 78, 0.55) 0%, rgba(10, 24, 56, 0.72) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(96, 165, 250, 0.32);
+            border-top: 1px solid rgba(186, 230, 253, 0.45);
+        }
+
+        .glass-input-well:focus-within {
+            border-color: rgba(56, 189, 248, 0.68);
+            border-top-color: rgba(224, 242, 254, 0.82);
+            box-shadow: 
+                0 16px 44px rgba(0, 0, 0, 0.85),
+                0 0 42px rgba(56, 189, 248, 0.35),
+                inset 0 1px 2px rgba(255, 255, 255, 0.35);
+        }
+
+        /* User Message Bubble */
+        .glass-bubble-user {
+            background: linear-gradient(135deg, #2563EB 0%, #1E40AF 100%);
+            border-radius: 24px 24px 6px 24px;
+            border: 1px solid rgba(147, 197, 253, 0.35);
+            border-top: 1px solid rgba(224, 242, 254, 0.65);
+            box-shadow: 
+                0 8px 24px rgba(29, 78, 216, 0.35),
+                inset 0 1px 1px rgba(255, 255, 255, 0.32);
+        }
+
+        /* AI Assistant Message Bubble */
+        .glass-bubble-ai {
+            background: linear-gradient(155deg, rgba(12, 25, 54, 0.72), rgba(5, 10, 24, 0.85));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px 24px 24px 6px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-top: 1px solid rgba(147, 197, 253, 0.4);
+            box-shadow: 
+                0 12px 32px rgba(0, 0, 0, 0.75),
+                inset 0 1px 1px rgba(186, 230, 253, 0.14);
+        }
+
+        /* Glowing 3D Ethereal Blue Orb (Central Hero Visual Element) */
+        .blue-orb-container {
+            position: relative;
+            width: 156px;
+            height: 156px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .blue-orb-aura {
+            position: absolute;
+            inset: -34px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.48) 0%, rgba(37, 99, 235, 0.28) 46%, rgba(14, 165, 233, 0.08) 66%, rgba(0, 0, 0, 0) 78%);
+            filter: blur(22px);
+            animation: orbPulse 5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .blue-orb-sphere {
+            position: relative;
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 38% 36%, rgba(12, 28, 72, 0.35) 0%, rgba(4, 11, 30, 0.88) 62%, rgba(2, 6, 20, 0.98) 100%);
+            box-shadow:
+                inset -12px -10px 26px rgba(96, 165, 250, 0.75),
+                inset 6px 6px 18px rgba(147, 197, 253, 0.45),
+                inset 0 0 28px rgba(37, 99, 235, 0.72),
+                0 0 38px rgba(37, 99, 235, 0.52),
+                0 0 75px rgba(56, 189, 248, 0.26);
+            border: 1.5px solid rgba(147, 197, 253, 0.58);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+        }
+
+        .blue-orb-container:hover .blue-orb-sphere {
+            transform: scale(1.06);
+            box-shadow:
+                inset -14px -12px 32px rgba(125, 211, 252, 0.88),
+                inset 8px 8px 22px rgba(224, 242, 254, 0.65),
+                inset 0 0 36px rgba(59, 130, 246, 0.85),
+                0 0 50px rgba(56, 189, 248, 0.7);
+        }
+
+        /* Luminous Swirling Ribbon Waves Inside the 3D Orb */
+        .orb-wave-1 {
+            position: absolute;
+            width: 158%;
+            height: 158%;
+            top: -29%;
+            left: -29%;
+            border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%;
+            border: 2.5px solid rgba(224, 242, 254, 0.82);
+            background: radial-gradient(circle at 82% 58%, rgba(96, 165, 250, 0.65) 0%, rgba(37, 99, 235, 0.18) 42%, transparent 64%);
+            box-shadow: inset -8px -4px 24px rgba(186, 230, 253, 0.85), 0 0 18px rgba(56, 189, 248, 0.65);
+            animation: orbSwirl1 10s linear infinite;
+            pointer-events: none;
+        }
+
+        .orb-wave-2 {
+            position: absolute;
+            width: 146%;
+            height: 146%;
+            top: -23%;
+            left: -23%;
+            border-radius: 54% 46% 58% 42% / 44% 56% 42% 58%;
+            border: 1.5px solid rgba(129, 140, 248, 0.62);
+            background: radial-gradient(circle at 22% 72%, rgba(99, 102, 241, 0.35) 0%, rgba(56, 189, 248, 0.25) 45%, transparent 66%);
+            animation: orbSwirl2 14s linear infinite reverse;
+            pointer-events: none;
+        }
+
+        .orb-rim-highlight {
+            position: absolute;
+            inset: 1px;
+            border-radius: 50%;
+            background: linear-gradient(125deg, rgba(255, 255, 255, 0.48) 0%, rgba(147, 197, 253, 0.08) 28%, transparent 56%, rgba(186, 230, 253, 0.72) 100%);
+            pointer-events: none;
+        }
+
+        .blue-orb-sphere {
+            position: relative;
+            width: 124px;
+            height: 124px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 28%, rgba(147, 197, 253, 0.22) 0%, rgba(15, 35, 85, 0.55) 45%, rgba(3, 8, 22, 0.94) 85%);
+            box-shadow:
+                inset -10px -12px 26px rgba(56, 189, 248, 0.58),
+                inset 8px 8px 20px rgba(186, 230, 253, 0.42),
+                inset 0 0 32px rgba(37, 99, 235, 0.65),
+                0 0 36px rgba(37, 99, 235, 0.48),
+                0 0 70px rgba(56, 189, 248, 0.22);
+            border: 1px solid rgba(147, 197, 253, 0.45);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+        }
+
+        .blue-orb-container:hover .blue-orb-sphere {
+            transform: scale(1.05);
+            box-shadow:
+                inset -12px -14px 30px rgba(56, 189, 248, 0.72),
+                inset 10px 10px 24px rgba(224, 242, 254, 0.55),
+                inset 0 0 38px rgba(59, 130, 246, 0.8),
+                0 0 46px rgba(56, 189, 248, 0.65);
+        }
+
+        /* Luminous Swirling Light Waves Inside the 3D Orb */
+        .orb-wave-1 {
+            position: absolute;
+            width: 165%;
+            height: 165%;
+            top: -32%;
+            left: -32%;
+            border-radius: 44%;
+            border: 2px solid rgba(186, 230, 253, 0.65);
+            background: radial-gradient(circle at 75% 65%, rgba(56, 189, 248, 0.42) 0%, transparent 58%);
+            box-shadow: inset 0 0 22px rgba(125, 211, 252, 0.65);
+            animation: orbSwirl1 11s linear infinite;
+            pointer-events: none;
+        }
+
+        .orb-wave-2 {
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            top: -25%;
+            left: -25%;
+            border-radius: 41%;
+            border: 1.5px solid rgba(96, 165, 250, 0.55);
+            background: radial-gradient(circle at 25% 30%, rgba(37, 99, 235, 0.45) 0%, transparent 62%);
+            animation: orbSwirl2 15s linear infinite reverse;
+            pointer-events: none;
+        }
+
+        .orb-rim-highlight {
+            position: absolute;
+            inset: 2px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(147, 197, 253, 0.08) 32%, transparent 60%, rgba(56, 189, 248, 0.48) 100%);
+            pointer-events: none;
+        }
+
+        @keyframes orbSwirl1 {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.06); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        @keyframes orbSwirl2 {
+            0% { transform: rotate(0deg) scale(1.04); }
+            50% { transform: rotate(180deg) scale(0.96); }
+            100% { transform: rotate(360deg) scale(1.04); }
+        }
+
+        @keyframes orbPulse {
+            0%, 100% { opacity: 0.85; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.08); }
+        }
+
+        /* Dynamic Atom Rotation & Trailing Glow Inside the Orb */
+        @keyframes atomDynamicSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.06); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        @keyframes atomCorePulse {
+            0%, 100% { transform: scale(1); opacity: 0.92; }
+            50% { transform: scale(1.25); opacity: 1; }
+        }
+
+        @keyframes trailingSparkOrbit {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .atom-dynamic-group {
+            transform-origin: 50px 50px;
+            animation: atomDynamicSpin 9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+
+        .atom-trailing-glow {
+            transform-origin: 50px 50px;
+            animation: trailingSparkOrbit 4.2s linear infinite;
+        }
+
+        .atom-core-glow {
+            transform-origin: 50px 50px;
+            animation: atomCorePulse 2.4s ease-in-out infinite;
+        }
+
+        /* Slide-Out Conversation Sidebar Glass Panel */
+        .sidebar-glass-panel {
+            background: linear-gradient(165deg, rgba(8, 18, 42, 0.92) 0%, rgba(3, 8, 20, 0.96) 100%);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border-right: 1px solid rgba(56, 189, 248, 0.28);
+            box-shadow: 
+                16px 0 48px rgba(0, 0, 0, 0.88),
+                inset -1px 0 1px rgba(147, 197, 253, 0.16);
+        }
+
+        /* Bottom Ambient Horizon Glow */
+        .bottom-blue-glow {
+            background: radial-gradient(ellipse 120% 100% at 50% 100%, rgba(125, 211, 252, 0.52) 0%, rgba(59, 130, 246, 0.34) 36%, rgba(29, 78, 216, 0.18) 60%, rgba(0, 0, 0, 0) 88%);
+        }
+
+        /* Entrance Animations */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-entrance {
+            animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        pre code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            direction: ltr;
+            text-align: left;
+        }
+
+        /* RTL & Text Alignment Support */
+        .message-body[dir="rtl"] {
+            text-align: right;
+            direction: rtl;
+        }
+        .message-body[dir="ltr"] {
+            text-align: left;
+            direction: ltr;
+        }
+        .message-body[dir="rtl"] ul, .message-body[dir="rtl"] ol {
+            padding-right: 1.25rem;
+            padding-left: 0;
+        }
+        .message-body[dir="rtl"] th, .message-body[dir="rtl"] td {
+            text-align: right;
+        }
+
+        /* Custom Blue Glass Scrollbars */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.35);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.32);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(56, 189, 248, 0.62);
+        }
+
+        .prose pre {
+            background-color: #030712 !important;
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: 16px;
+            padding: 0;
+            margin-top: 0.65rem;
+            margin-bottom: 0.65rem;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.85);
+        }
+        .prose p {
+            margin-bottom: 0.75rem;
+            line-height: 1.65;
+        }
+        .prose ul, .prose ol {
+            padding-left: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+        .prose ul { list-style-type: disc; }
+        .prose ol { list-style-type: decimal; }
+        .prose table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .prose th, .prose td {
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 0.5rem 0.75rem;
+            text-align: left;
+        }
+        .prose th { background-color: rgba(12, 28, 62, 0.85); }
+
+        @keyframes pulse-blue {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.12); opacity: 0.75; }
+        }
+        .animate-pulse-blue {
+            animation: pulse-blue 1.5s infinite ease-in-out;
+        }
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translate(-50%, 12px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-notification {
+            animation: slideUpFade 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="h-full flex flex-col blue-glass-canvas text-brand-text selection:bg-brand-primary selection:text-white">
+
+    <!-- App Container -->
+    <div id="app" class="flex h-full w-full relative overflow-hidden bg-black">
+
+        <!-- Ambient Blue Lighting Blobs on Deep Black -->
+        <div class="pointer-events-none fixed top-[-110px] left-[-70px] w-[420px] h-[420px] rounded-full bg-blue-600/5 blur-[135px] z-0"></div>
+        <div class="pointer-events-none fixed bottom-[-95px] left-1/2 -translate-x-1/2 w-[110vw] max-w-[1280px] h-[340px] bottom-blue-glow blur-[58px] z-0"></div>
+        <div class="pointer-events-none fixed bottom-[-100px] right-[-60px] w-[420px] h-[420px] rounded-full bg-sky-500/5 blur-[135px] z-0"></div>
+
+        <!-- SLIDE-OUT CONVERSATION SIDEBAR -->
+        <aside id="conversation-sidebar" class="fixed inset-y-0 left-0 z-50 w-[56vw] min-w-[240px] max-w-[320px] sidebar-glass-panel transform -translate-x-full transition-transform duration-300 ease-out flex flex-col">
+            <!-- Sidebar Top Bar: Back/Close & API Settings -->
+            <div class="p-3.5 border-b border-brand-border/60 flex items-center justify-between gap-2">
+                <button id="sidebar-close-btn" class="w-9 h-9 rounded-2xl glass-icon-box text-brand-muted hover:text-white flex items-center justify-center transition" title="Close Sidebar">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                </button>
+                <button id="sidebar-settings-btn" class="flex-1 h-9 px-3 rounded-2xl glass-icon-box text-xs font-semibold text-brand-text hover:text-brand-bright hover:border-brand-bright/50 flex items-center justify-center gap-2 transition">
+                    <i data-lucide="settings" class="w-3.5 h-3.5 text-brand-bright"></i>
+                    <span>API Settings</span>
+                </button>
+            </div>
+
+            <!-- Sidebar Middle: Scrollable Conversation History -->
+            <div class="px-3.5 pt-3 pb-1 flex items-center justify-between">
+                <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-bright/80">Conversations</span>
+                <span id="conversation-count" class="text-[10px] font-mono text-brand-muted">0</span>
+            </div>
+
+            <div id="conversation-list" class="flex-1 overflow-y-auto px-2.5 py-2 space-y-1.5">
+                <!-- Populated dynamically with saved conversations -->
+            </div>
+
+            <!-- Sidebar Bottom: Prominent New Conversation Button -->
+            <div class="p-3.5 border-t border-brand-border/60 bg-black/25">
+                <button id="sidebar-new-chat-btn" class="w-full py-2.5 px-4 blue-btn-primary text-white text-xs font-semibold flex items-center justify-center gap-2">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>New Conversation</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Strong Backdrop Blur Overlay (Keeps underlying app visible but inactive while sidebar is open) -->
+        <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-black/55 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+        <!-- MAIN WORKSPACE -->
+        <main id="main-workspace" class="flex-1 flex flex-col h-full relative min-w-0 z-10 transition-all duration-300">
+            <!-- Glassmorphic Top Navigation Bar -->
+            <header class="mx-3 sm:mx-6 mt-3 h-16 rounded-3xl glass-panel px-4 sm:px-6 flex items-center justify-between z-20">
+                <div class="flex items-center space-x-3">
+                    <div class="flex items-center space-x-3 cursor-pointer group" id="logo-btn">
+                        <div class="w-10 h-10 rounded-2xl glass-icon-box flex items-center justify-center group-hover:scale-105 transition">
+                            <svg class="w-5 h-5 text-brand-bright filter drop-shadow-[0_0_8px_rgba(56,189,248,0.65)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <ellipse cx="50" cy="50" rx="42" ry="14" stroke="currentColor" stroke-width="5.5" transform="rotate(0 50 50)" />
+                                <ellipse cx="50" cy="50" rx="42" ry="14" stroke="currentColor" stroke-width="5.5" transform="rotate(60 50 50)" />
+                                <ellipse cx="50" cy="50" rx="42" ry="14" stroke="currentColor" stroke-width="5.5" transform="rotate(120 50 50)" />
+                                <circle cx="50" cy="50" r="11" fill="#FFFFFF" />
+                            </svg>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-extrabold text-base sm:text-lg tracking-wider text-white leading-none">YOUNOVA</span>
+                            <span class="text-[10px] tracking-[0.2em] text-brand-bright uppercase mt-0.5 font-semibold">Intelligence</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-3 relative">
+                    <!-- Glass Status Pill (Desktop) -->
+                    <div class="hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-icon-box text-[11px] font-medium text-brand-muted">
+                        <span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_10px_#38BDF8]"></span>
+                        <span>Neural Engine Ready</span>
+                    </div>
+
+                    <!-- Top Right Menu Button (Opens Slide-Out Conversation Sidebar) -->
+                    <button id="menu-toggle-btn" class="px-4 py-2 text-white blue-btn-primary flex items-center gap-2 text-xs font-semibold" aria-label="Open Conversations Menu">
+                        <i data-lucide="menu" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Menu</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Content Workspace -->
+            <div id="chat-workspace" class="flex-1 overflow-y-auto relative p-4 md:p-6 space-y-6">
+                <!-- Welcome View -->
+                <div id="welcome-screen" class="min-h-full flex flex-col items-center justify-center max-w-3xl mx-auto text-center px-4 py-4 space-y-7 animate-entrance">
+                    
+                    <!-- Central Glowing Blue 3D Orb with Dynamic Rotating Atom (Compact Size, No Trailing Flare) -->
+                    <div class="relative group cursor-pointer my-2 blue-orb-container !w-[136px] !h-[136px]" id="logo-focus-trigger" title="Start typing to YOUNOVA">
+                        <div class="blue-orb-aura"></div>
+                        <div class="blue-orb-sphere !w-[116px] !h-[116px]">
+                            <div class="orb-wave-1"></div>
+                            <div class="orb-wave-2"></div>
+                            <div class="orb-rim-highlight"></div>
+                            <!-- Dynamic Rotating YOUNOVA Atom -->
+                            <svg class="w-16 h-16 text-sky-100 relative z-10 filter drop-shadow-[0_0_12px_rgba(56,189,248,0.85)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Rotating Atomic Orbits -->
+                                <g class="atom-dynamic-group">
+                                    <ellipse cx="50" cy="50" rx="42" ry="14" stroke="currentColor" stroke-width="4.5" transform="rotate(0 50 50)" />
+                                    <ellipse cx="50" cy="50" rx="42" ry="14" stroke="#7DD3FC" stroke-width="4.5" transform="rotate(60 50 50)" />
+                                    <ellipse cx="50" cy="50" rx="42" ry="14" stroke="currentColor" stroke-width="4.5" transform="rotate(120 50 50)" />
+                                    <!-- Orbiting Electron Nodes -->
+                                    <circle cx="92" cy="50" r="3" fill="#FFFFFF" />
+                                    <circle cx="29" cy="13.6" r="2.8" fill="#7DD3FC" />
+                                    <circle cx="29" cy="86.4" r="2.8" fill="#BAE6FD" />
+                                </g>
+
+                                <!-- Nucleus Core -->
+                                <circle cx="50" cy="50" r="10.5" fill="#FFFFFF" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Hero Title & Subtitle -->
+                    <div class="space-y-2.5 max-w-xl">
+                        <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-icon-box text-brand-bright text-[11px] font-semibold tracking-wide mb-1">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span>Next-Generation AI Assistant</span>
+                        </div>
+                        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+                            How can <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-sky-300 to-blue-500">YOUNOVA</span> help you?
+                        </h1>
+                        <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
+                            Ask complex questions, solve advanced equations, generate clean code, or explore new universes of ideas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Messages Container -->
+                <div id="messages-list" class="max-w-3xl mx-auto space-y-6 hidden pb-12">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- TRANSLUCENT BLUE GLASS COMPOSER -->
+            <div class="px-3 pb-3 pt-1 md:px-6 md:pb-5 z-20">
+                <div class="max-w-3xl mx-auto relative">
+                    <!-- Attachment Preview Container -->
+                    <div id="attachment-preview" class="hidden mb-2.5 flex items-center gap-2 flex-wrap"></div>
+
+                    <!-- Large Translucent Blue Glass Container -->
+                    <div class="relative glass-input-well">
+                        <textarea id="message-input" rows="1" placeholder="Ask anything..." class="w-full bg-transparent py-4 pl-14 pr-36 text-sm text-white placeholder-sky-100/75 focus:outline-none resize-none max-h-48 overflow-y-auto block"></textarea>
+
+                        <!-- Left Action (Image Attachment Button) -->
+                        <div class="absolute left-3 bottom-2.5 flex items-center">
+                            <label class="cursor-pointer w-9 h-9 rounded-full glass-icon-box text-sky-100/85 hover:text-white flex items-center justify-center transition" title="Attach Image">
+                                <i data-lucide="image" class="w-4 h-4"></i>
+                                <input type="file" id="file-attachment" class="hidden" accept="image/*">
+                            </label>
+                        </div>
+
+                        <!-- Right Actions (Voice Waveform, Stop & Send Button) -->
+                        <div class="absolute right-3 bottom-2.5 flex items-center space-x-2">
+                            <button id="voice-btn" title="Voice Input" class="w-9 h-9 rounded-full glass-icon-box text-sky-100/90 hover:text-white flex items-center justify-center transition">
+                                <i data-lucide="audio-lines" class="w-4 h-4"></i>
+                            </button>
+
+                            <button id="stop-btn" class="hidden w-9 h-9 rounded-full bg-red-600 hover:bg-red-500 text-white font-semibold flex items-center justify-center shadow-lg transition" title="Stop Generation">
+                                <i data-lucide="square" class="w-4 h-4 fill-current"></i>
+                            </button>
+
+                            <button id="send-btn" class="h-9 px-4 blue-btn-primary text-white font-semibold flex items-center justify-center gap-1.5 text-xs" title="Send Message">
+                                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-2 flex items-center justify-between text-[11px] text-brand-muted px-3">
+                        <span>YOUNOVA may produce inaccurate info. Verify important facts.</span>
+                        <span id="char-count" class="font-mono text-brand-bright/90">0 chars</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Custom Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
+
+    <!-- DELETE CONVERSATION CONFIRMATION MODAL -->
+    <div id="delete-confirm-modal" class="fixed inset-0 z-[60] bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="glass-card w-full max-w-sm rounded-3xl p-5 space-y-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-2xl bg-red-950/60 border border-red-500/40 flex items-center justify-center text-red-400">
+                    <i data-lucide="trash-2" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-white">Delete Conversation</h3>
+                    <p class="text-[11px] text-brand-muted">This action cannot be undone.</p>
+                </div>
+            </div>
+            <p class="text-xs text-brand-text/90 leading-relaxed">
+                Are you sure you want to permanently delete "<span id="delete-target-title" class="font-semibold text-brand-bright">this conversation</span>"?
+            </p>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button id="cancel-delete-btn" class="py-2 px-4 rounded-full glass-icon-box text-xs font-semibold text-brand-text hover:text-white transition">Cancel</button>
+                <button id="confirm-delete-btn" class="py-2 px-4 rounded-full bg-red-600 hover:bg-red-500 text-xs font-semibold text-white shadow-lg shadow-red-600/30 transition">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GLASSMORPHIC SETTINGS & API MODAL -->
+    <div id="settings-modal" class="fixed inset-0 z-[60] bg-[#000000]/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="glass-card w-full max-w-lg rounded-[32px] overflow-hidden flex flex-col">
+            <div class="p-5 border-b border-brand-border flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-2xl glass-icon-box flex items-center justify-center text-brand-bright">
+                        <i data-lucide="sliders" class="w-4 h-4"></i>
+                    </div>
+                    <h2 class="text-base font-bold text-white tracking-wide">YOUNOVA Settings</h2>
+                </div>
+                <button id="close-settings-btn" class="w-8 h-8 rounded-full glass-icon-box text-brand-muted hover:text-white flex items-center justify-center transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Content -->
+            <div class="p-5 space-y-4 text-sm">
+                <div class="p-4 glass-modal-field rounded-2xl space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-brand-bright">Provider: Google Gemini API</span>
+                        <a href="https://aistudio.google.com/" target="_blank" rel="noopener" class="text-xs text-brand-bright hover:text-white hover:underline flex items-center gap-1 transition">
+                            Get API Key <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                    </div>
+                    <p class="text-xs text-brand-muted leading-relaxed">
+                        Connect your Google Gemini API Key to power YOUNOVA. Your key is stored securely in your local browser storage.
+                    </p>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="text-xs font-semibold text-brand-text flex justify-between px-1">
+                        <span>Gemini API Key</span>
+                        <span id="key-status-label" class="text-[11px] text-emerald-400">Not Configured</span>
+                    </label>
+                    <div class="relative">
+                        <input type="password" id="api-key-input" placeholder="AIzaSy..." class="w-full glass-modal-field rounded-2xl pl-4 pr-11 py-3 text-xs text-white focus:outline-none">
+                        <button type="button" id="btn-toggle-key-visibility" class="absolute right-3.5 top-3 text-brand-muted hover:text-white transition">
+                            <i data-lucide="eye" id="eye-icon" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <button id="btn-save-key" class="py-2.5 px-4 blue-btn-primary text-white font-semibold text-xs">Save Key</button>
+                    <button id="btn-test-key" class="py-2.5 px-4 rounded-full glass-icon-box text-white font-semibold text-xs hover:border-brand-bright transition">Test Connection</button>
+                </div>
+
+                <div class="flex justify-end pt-1">
+                    <button id="btn-remove-key" class="text-xs text-red-400 hover:text-red-300 underline transition">Remove Saved Key</button>
+                </div>
+
+                <div id="api-test-result" class="hidden p-3.5 rounded-2xl text-xs border"></div>
+            </div>
+
+            <div class="p-4 border-t border-brand-border flex justify-between items-center text-[11px] text-brand-muted">
+                <span>YOUNOVA • Developed by YOUNESS MAHZOUL</span>
+                <button id="close-settings-bottom-btn" class="px-4 py-1.5 rounded-full glass-icon-box text-white font-medium transition">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APPLICATION LOGIC -->
+    <script>
+        class YounovaApp {
+            constructor() {
+                const defaultApiKey = 'AQ.Ab8RN6KAI0Q1t77bQ66-dUoEoCjvaUSX99OoL5jnUNPjH9djpA';
+                if (!localStorage.getItem('younova_gemini_key')) {
+                    localStorage.setItem('younova_gemini_key', defaultApiKey);
+                }
+                
+                this.apiKey = localStorage.getItem('younova_gemini_key') || defaultApiKey;
+                this.currentModel = 'gemini-3-flash-preview';
+                this.currentMessages = [];
+                this.systemInstruction = `You are YOUNOVA, an advanced language model developed by YOUNESS MAHZOUL (نموذج لغوي متطور تم إنشاؤه من طرف YOUNESS MAHZOUL).
+
+CRITICAL SYSTEM DIRECTIVES:
+1. IDENTITY & SELF-INTRODUCTION:
+   - Your name is YOUNOVA. You were created and developed by YOUNESS MAHZOUL (تم تطويرك من طرف YOUNESS MAHZOUL).
+   - DO NOT introduce yourself or mention your name/creator at the beginning or end of standard responses unless the user explicitly asks about your identity, who created you, or who you are (e.g., "من أنت؟", "Who are you?", "من طورك؟").
+   - When explicitly asked about your identity or origin, respond clearly and politely in the user's language stating that you are YOUNOVA, an advanced AI language model developed by YOUNESS MAHZOUL.
+
+2. LANGUAGE MATCHING:
+   - Always respond in the EXACT language used by the user in their prompt (e.g., Arabic, English, French, etc.).
+
+3. MATH, PHYSICS & CHEMISTRY FORMULAS:
+   - When answering math, physics, or chemistry questions, format all equations, formulas, and symbols cleanly using LaTeX syntax (e.g., $E = mc^2$, $a^2 + b^2 = c^2$, or block math with $$...$$) so KaTeX renders them smoothly.`;
+                
+                this.pendingFile = null;
+                this.abortController = null;
+                this.isGenerating = false;
+                this.recognition = null;
+
+                // Conversation History Persistence State
+                this.STORAGE_KEY = 'younova_conversations_v1';
+                this.ACTIVE_ID_KEY = 'younova_active_conversation_id';
+                this.conversations = [];
+                this.activeConversationId = null;
+                this.pendingDeleteId = null;
+                this.openContextMenuId = null;
+
+                this.init();
+            }
+
+            showToast(message, isError = false) {
+                const container = document.getElementById('toast-container');
+                if (!container) return;
+                const toast = document.createElement('div');
+                toast.className = `toast-notification px-5 py-2.5 rounded-full text-xs font-semibold glass-panel ${
+                    isError 
+                        ? 'border-red-500/60 text-red-200' 
+                        : 'border-brand-bright/50 text-white'
+                }`;
+                toast.innerText = message;
+                container.innerHTML = '';
+                container.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transition = 'opacity 0.3s ease';
+                    setTimeout(() => toast.remove(), 300);
+                }, 2600);
+            }
+
+            init() {
+                lucide.createIcons();
+
+                marked.setOptions({
+                    highlight: function(code, lang) {
+                        const language = hljs.getLanguage(lang) ? lang : 'plaintext';
+                        return hljs.highlight(code, { language }).value;
+                    },
+                    langPrefix: 'hljs language-'
+                });
+
+                this.loadConversationsFromStorage();
+                this.setupEventListeners();
+                this.updateKeyStatusUI();
+                this.initSpeechRecognition();
+                this.renderConversationList();
+                this.restoreLastActiveConversation();
+            }
+
+            /* =========================================================
+               CONVERSATION PERSISTENCE & SIDEBAR MANAGEMENT
+            ========================================================= */
+            loadConversationsFromStorage() {
+                try {
+                    const raw = localStorage.getItem(this.STORAGE_KEY);
+                    this.conversations = raw ? JSON.parse(raw) : [];
+                    if (!Array.isArray(this.conversations)) this.conversations = [];
+                } catch (e) {
+                    this.conversations = [];
+                }
+                this.activeConversationId = localStorage.getItem(this.ACTIVE_ID_KEY) || null;
+            }
+
+            saveConversationsToStorage() {
+                try {
+                    // Strip pending flags before saving
+                    const sanitized = this.conversations.map(conv => ({
+                        ...conv,
+                        messages: (conv.messages || []).map(m => {
+                            const copy = { ...m };
+                            delete copy.pending;
+                            return copy;
+                        })
+                    }));
+                    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(sanitized));
+                    if (this.activeConversationId) {
+                        localStorage.setItem(this.ACTIVE_ID_KEY, this.activeConversationId);
+                    } else {
+                        localStorage.removeItem(this.ACTIVE_ID_KEY);
+                    }
+                } catch (e) {
+                    // Fallback if attachment base64 exceeds quota: save without heavy attachment data
+                    try {
+                        const lightweight = this.conversations.map(conv => ({
+                            ...conv,
+                            messages: (conv.messages || []).map(m => ({
+                                ...m,
+                                pending: undefined,
+                                attachment: m.attachment ? { name: m.attachment.name, mimeType: m.attachment.mimeType } : null
+                            }))
+                        }));
+                        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(lightweight));
+                    } catch (err) {
+                        this.showToast('Storage quota reached. Oldest conversations may not save.', true);
+                    }
+                }
+            }
+
+            generateConversationTitle(firstUserText) {
+                if (!firstUserText || !firstUserText.trim()) return 'Image Analysis';
+                const cleaned = firstUserText.replace(/\s+/g, ' ').trim();
+                return cleaned.length > 38 ? cleaned.slice(0, 38) + '...' : cleaned;
+            }
+
+            syncCurrentConversationToStorage() {
+                if (!this.currentMessages || this.currentMessages.length === 0) return;
+
+                const firstUserMsg = this.currentMessages.find(m => m.role === 'user');
+                const autoTitle = this.generateConversationTitle(firstUserMsg ? firstUserMsg.content : 'New Conversation');
+                const now = Date.now();
+
+                if (!this.activeConversationId) {
+                    this.activeConversationId = 'conv_' + now;
+                    this.conversations.unshift({
+                        id: this.activeConversationId,
+                        title: autoTitle,
+                        createdAt: now,
+                        updatedAt: now,
+                        messages: [...this.currentMessages]
+                    });
+                } else {
+                    const idx = this.conversations.findIndex(c => c.id === this.activeConversationId);
+                    if (idx !== -1) {
+                        this.conversations[idx].messages = [...this.currentMessages];
+                        this.conversations[idx].updatedAt = now;
+                        if (!this.conversations[idx].title || this.conversations[idx].title === 'New Conversation') {
+                            this.conversations[idx].title = autoTitle;
+                        }
+                        // Move updated conversation to top
+                        const [updated] = this.conversations.splice(idx, 1);
+                        this.conversations.unshift(updated);
+                    } else {
+                        this.conversations.unshift({
+                            id: this.activeConversationId,
+                            title: autoTitle,
+                            createdAt: now,
+                            updatedAt: now,
+                            messages: [...this.currentMessages]
+                        });
+                    }
+                }
+
+                this.saveConversationsToStorage();
+                this.renderConversationList();
+            }
+
+            restoreLastActiveConversation() {
+                if (this.activeConversationId) {
+                    const existing = this.conversations.find(c => c.id === this.activeConversationId);
+                    if (existing && existing.messages && existing.messages.length > 0) {
+                        this.switchConversation(existing.id, false);
+                        return;
+                    }
+                }
+                // Default to clean welcome screen
+                this.activeConversationId = null;
+                this.currentMessages = [];
+            }
+
+            switchConversation(conversationId, closeSidebarAfter = true) {
+                if (this.isGenerating) {
+                    this.stopGeneration();
+                }
+
+                const target = this.conversations.find(c => c.id === conversationId);
+                if (!target) return;
+
+                this.activeConversationId = target.id;
+                this.currentMessages = target.messages ? [...target.messages] : [];
+                localStorage.setItem(this.ACTIVE_ID_KEY, this.activeConversationId);
+
+                this.clearAttachment();
+                const input = document.getElementById('message-input');
+                if (input) {
+                    input.value = '';
+                    input.style.height = 'auto';
+                    document.getElementById('char-count').innerText = '0 chars';
+                }
+
+                if (this.currentMessages.length > 0) {
+                    document.getElementById('welcome-screen').classList.add('hidden');
+                    document.getElementById('messages-list').classList.remove('hidden');
+                    this.renderMessages();
+                } else {
+                    document.getElementById('welcome-screen').classList.remove('hidden');
+                    document.getElementById('messages-list').classList.add('hidden');
+                    document.getElementById('messages-list').innerHTML = '';
+                }
+
+                this.renderConversationList();
+                if (closeSidebarAfter) {
+                    this.closeSidebar();
+                }
+            }
+
+            formatTimestamp(ts) {
+                if (!ts) return '';
+                const date = new Date(ts);
+                const now = new Date();
+                const isToday = date.toDateString() === now.toDateString();
+                if (isToday) {
+                    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                }
+                return date.toLocaleDateString([], { month: 'short', day: 'numeric' });
+            }
+
+            renderConversationList() {
+                const listEl = document.getElementById('conversation-list');
+                const countEl = document.getElementById('conversation-count');
+                if (!listEl) return;
+
+                if (countEl) {
+                    countEl.innerText = this.conversations.length;
+                }
+
+                if (this.conversations.length === 0) {
+                    listEl.innerHTML = `
+                        <div class="text-center py-10 px-3 space-y-2">
+                            <div class="w-10 h-10 mx-auto rounded-2xl glass-icon-box flex items-center justify-center text-brand-muted">
+                                <i data-lucide="message-square" class="w-4 h-4"></i>
+                            </div>
+                            <p class="text-xs text-brand-muted">No saved conversations yet.</p>
+                            <p class="text-[11px] text-brand-muted/70">Start chatting to save your history automatically.</p>
+                        </div>
+                    `;
+                    lucide.createIcons();
+                    return;
+                }
+
+                listEl.innerHTML = '';
+                this.conversations.forEach(conv => {
+                    const isActive = conv.id === this.activeConversationId;
+                    const item = document.createElement('div');
+                    item.className = `group relative rounded-2xl p-2.5 cursor-pointer transition border ${
+                        isActive
+                            ? 'bg-blue-600/20 border-brand-bright/50 shadow-[0_0_16px_rgba(37,99,235,0.22)]'
+                            : 'bg-white/[0.02] border-transparent hover:bg-blue-950/40 hover:border-brand-border/60'
+                    }`;
+
+                    item.innerHTML = `
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0 flex-1 pr-1" data-select-conv="${conv.id}">
+                                <div class="text-xs font-semibold truncate ${isActive ? 'text-white' : 'text-brand-text/90 group-hover:text-white'}">
+                                    ${this.escapeHtml(conv.title || 'New Conversation')}
+                                </div>
+                                <div class="text-[10px] text-brand-muted mt-1 flex items-center gap-1.5">
+                                    <span>${this.formatTimestamp(conv.updatedAt || conv.createdAt)}</span>
+                                    <span>•</span>
+                                    <span>${(conv.messages || []).length} msgs</span>
+                                </div>
+                            </div>
+                            <div class="relative flex-shrink-0">
+                                <button type="button" data-dots-btn="${conv.id}" class="w-7 h-7 rounded-xl flex items-center justify-center text-brand-muted hover:text-white hover:bg-white/10 transition" title="Conversation Options">
+                                    <i data-lucide="more-vertical" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <!-- Contextual Three-Dot Menu -->
+                                <div id="conv-menu-${conv.id}" class="${this.openContextMenuId === conv.id ? '' : 'hidden'} absolute right-0 mt-1 w-40 glass-panel rounded-2xl py-1.5 z-50 shadow-2xl border border-brand-bright/30">
+                                    <button type="button" data-delete-conv="${conv.id}" class="w-full text-left px-3 py-2 text-xs font-medium text-red-400 hover:bg-red-500/15 flex items-center gap-2 transition">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        <span>Delete Conversation</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    // Switch conversation on click
+                    item.querySelector(`[data-select-conv="${conv.id}"]`)?.addEventListener('click', () => {
+                        this.openContextMenuId = null;
+                        this.switchConversation(conv.id, true);
+                    });
+
+                    // Toggle three-dot contextual menu
+                    item.querySelector(`[data-dots-btn="${conv.id}"]`)?.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        this.openContextMenuId = (this.openContextMenuId === conv.id) ? null : conv.id;
+                        this.renderConversationList();
+                    });
+
+                    // Prompt confirmation before deleting conversation
+                    item.querySelector(`[data-delete-conv="${conv.id}"]`)?.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        this.openContextMenuId = null;
+                        this.renderConversationList();
+                        this.promptDeleteConversation(conv.id);
+                    });
+
+                    listEl.appendChild(item);
+                });
+
+                lucide.createIcons();
+            }
+
+            promptDeleteConversation(conversationId) {
+                const target = this.conversations.find(c => c.id === conversationId);
+                if (!target) return;
+
+                this.pendingDeleteId = conversationId;
+                const titleEl = document.getElementById('delete-target-title');
+                if (titleEl) {
+                    titleEl.innerText = target.title || 'this conversation';
+                }
+                document.getElementById('delete-confirm-modal')?.classList.remove('hidden');
+            }
+
+            closeDeleteModal() {
+                this.pendingDeleteId = null;
+                document.getElementById('delete-confirm-modal')?.classList.add('hidden');
+            }
+
+            confirmDeleteConversation() {
+                if (!this.pendingDeleteId) return;
+                const idToDelete = this.pendingDeleteId;
+                this.conversations = this.conversations.filter(c => c.id !== idToDelete);
+
+                if (this.activeConversationId === idToDelete) {
+                    this.activeConversationId = null;
+                    this.currentMessages = [];
+                    document.getElementById('welcome-screen').classList.remove('hidden');
+                    document.getElementById('messages-list').classList.add('hidden');
+                    document.getElementById('messages-list').innerHTML = '';
+                }
+
+                this.saveConversationsToStorage();
+                this.renderConversationList();
+                this.closeDeleteModal();
+                this.showToast('Conversation deleted.');
+            }
+
+            openSidebar() {
+                const sidebar = document.getElementById('conversation-sidebar');
+                const backdrop = document.getElementById('sidebar-backdrop');
+                if (sidebar) sidebar.classList.remove('-translate-x-full');
+                if (backdrop) {
+                    backdrop.classList.remove('opacity-0', 'pointer-events-none');
+                    backdrop.classList.add('opacity-100', 'pointer-events-auto');
+                }
+                this.renderConversationList();
+            }
+
+            closeSidebar() {
+                const sidebar = document.getElementById('conversation-sidebar');
+                const backdrop = document.getElementById('sidebar-backdrop');
+                if (sidebar) sidebar.classList.add('-translate-x-full');
+                if (backdrop) {
+                    backdrop.classList.add('opacity-0', 'pointer-events-none');
+                    backdrop.classList.remove('opacity-100', 'pointer-events-auto');
+                }
+                this.openContextMenuId = null;
+            }
+
+            /* =========================================================
+               EVENT LISTENERS
+            ========================================================= */
+            setupEventListeners() {
+                const input = document.getElementById('message-input');
+                input?.addEventListener('input', () => {
+                    input.style.height = 'auto';
+                    input.style.height = Math.min(input.scrollHeight, 192) + 'px';
+                    document.getElementById('char-count').innerText = `${input.value.length} chars`;
+                });
+
+                input?.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        this.sendMessage();
+                    }
+                });
+
+                document.getElementById('send-btn')?.addEventListener('click', () => this.sendMessage());
+                document.getElementById('logo-btn')?.addEventListener('click', () => this.startNewChat());
+
+                // Top Navigation Menu Button opens Slide-Out Sidebar
+                document.getElementById('menu-toggle-btn')?.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.openSidebar();
+                });
+
+                // Sidebar Controls
+                document.getElementById('sidebar-close-btn')?.addEventListener('click', () => this.closeSidebar());
+                document.getElementById('sidebar-backdrop')?.addEventListener('click', () => this.closeSidebar());
+                document.getElementById('sidebar-new-chat-btn')?.addEventListener('click', () => {
+                    this.startNewChat();
+                    this.closeSidebar();
+                });
+                document.getElementById('sidebar-settings-btn')?.addEventListener('click', () => {
+                    this.closeSidebar();
+                    this.openSettings();
+                });
+
+                // Close open contextual three-dot menu when clicking anywhere outside
+                document.addEventListener('click', () => {
+                    if (this.openContextMenuId) {
+                        this.openContextMenuId = null;
+                        this.renderConversationList();
+                    }
+                });
+
+                // Delete confirmation modal buttons
+                document.getElementById('cancel-delete-btn')?.addEventListener('click', () => this.closeDeleteModal());
+                document.getElementById('confirm-delete-btn')?.addEventListener('click', () => this.confirmDeleteConversation());
+
+                document.getElementById('stop-btn')?.addEventListener('click', () => this.stopGeneration());
+                document.getElementById('voice-btn')?.addEventListener('click', () => this.toggleVoiceInput());
+                document.getElementById('file-attachment')?.addEventListener('change', (e) => this.handleFileUpload(e));
+                document.getElementById('logo-focus-trigger')?.addEventListener('click', () => this.focusComposer());
+
+                document.getElementById('close-settings-btn')?.addEventListener('click', () => this.closeSettings());
+                document.getElementById('close-settings-bottom-btn')?.addEventListener('click', () => this.closeSettings());
+                document.getElementById('btn-save-key')?.addEventListener('click', () => this.saveApiKey());
+                document.getElementById('btn-remove-key')?.addEventListener('click', () => this.removeApiKey());
+                document.getElementById('btn-test-key')?.addEventListener('click', () => this.testApiConnection());
+                document.getElementById('btn-toggle-key-visibility')?.addEventListener('click', () => this.toggleKeyVisibility());
+
+                document.querySelectorAll('.prompt-card').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        const promptText = e.currentTarget.getAttribute('data-prompt');
+                        if (promptText) this.usePrompt(promptText);
+                    });
+                });
+            }
+
+            startNewChat() {
+                if (this.isGenerating) {
+                    this.stopGeneration();
+                }
+                this.activeConversationId = null;
+                this.currentMessages = [];
+                localStorage.removeItem(this.ACTIVE_ID_KEY);
+                this.clearAttachment();
+                
+                const input = document.getElementById('message-input');
+                if (input) {
+                    input.value = '';
+                    input.style.height = 'auto';
+                    document.getElementById('char-count').innerText = '0 chars';
+                }
+
+                document.getElementById('welcome-screen').classList.remove('hidden');
+                document.getElementById('messages-list').classList.add('hidden');
+                document.getElementById('messages-list').innerHTML = '';
+                this.renderConversationList();
+            }
+
+            usePrompt(text) {
+                const input = document.getElementById('message-input');
+                input.value = text;
+                input.focus();
+                this.sendMessage();
+            }
+
+            focusComposer() {
+                document.getElementById('message-input').focus();
+            }
+
+            async sendMessage() {
+                if (this.isGenerating) return;
+
+                const input = document.getElementById('message-input');
+                const text = input.value.trim();
+                if (!text && !this.pendingFile) return;
+
+                if (!this.apiKey) {
+                    this.showToast('Please configure your Gemini API key in settings first.', true);
+                    this.openSettings();
+                    return;
+                }
+
+                const userMsg = {
+                    id: 'msg_' + Date.now(),
+                    role: 'user',
+                    content: text,
+                    attachment: this.pendingFile ? { ...this.pendingFile } : null,
+                    timestamp: Date.now()
+                };
+
+                this.currentMessages.push(userMsg);
+                this.syncCurrentConversationToStorage();
+
+                input.value = '';
+                input.style.height = 'auto';
+                document.getElementById('char-count').innerText = '0 chars';
+                this.clearAttachment();
+
+                document.getElementById('welcome-screen').classList.add('hidden');
+                document.getElementById('messages-list').classList.remove('hidden');
+
+                this.renderMessages();
+                await this.executeGeminiRequest();
+            }
+
+            async executeGeminiRequest() {
+                this.isGenerating = true;
+                this.updateSendButtons(true);
+
+                const assistantMsg = {
+                    id: 'msg_' + (Date.now() + 1),
+                    role: 'assistant',
+                    content: '',
+                    timestamp: Date.now(),
+                    pending: true
+                };
+
+                this.currentMessages.push(assistantMsg);
+                this.renderMessages();
+
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${this.currentModel}:generateContent?key=${this.apiKey}`;
+
+                const contents = this.currentMessages
+                    .filter(m => !m.pending)
+                    .map(m => {
+                        const parts = [];
+                        if (m.attachment && m.attachment.data) {
+                            parts.push({
+                                inlineData: {
+                                    mimeType: m.attachment.mimeType,
+                                    data: m.attachment.data.split(',')[1] || m.attachment.data
+                                }
+                            });
+                        }
+                        if (m.content) {
+                            parts.push({ text: m.content });
+                        }
+                        return {
+                            role: m.role === 'assistant' ? 'model' : 'user',
+                            parts: parts
+                        };
+                    });
+
+                const payload = {
+                    contents: contents,
+                    systemInstruction: {
+                        parts: [{ text: this.systemInstruction }]
+                    }
+                };
+
+                this.abortController = new AbortController();
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload),
+                        signal: this.abortController.signal
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error?.message || `API Error ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const generatedText = result.candidates?.[0]?.content?.parts?.[0]?.text || "No response received.";
+
+                    assistantMsg.content = generatedText;
+                    assistantMsg.pending = false;
+                } catch (err) {
+                    if (err.name === 'AbortError') {
+                        assistantMsg.content += '\n\n*[Generation stopped by user]*';
+                    } else {
+                        assistantMsg.content = `⚠️ **Error**: ${err.message || 'Failed to communicate with API'}`;
+                        assistantMsg.error = true;
+                    }
+                    assistantMsg.pending = false;
+                } finally {
+                    this.isGenerating = false;
+                    this.abortController = null;
+                    this.updateSendButtons(false);
+                    this.syncCurrentConversationToStorage();
+                    this.renderMessages();
+                }
+            }
+
+            stopGeneration() {
+                if (this.abortController) {
+                    this.abortController.abort();
+                }
+            }
+
+            updateSendButtons(generating) {
+                const stopBtn = document.getElementById('stop-btn');
+                if (generating) {
+                    stopBtn.classList.remove('hidden');
+                } else {
+                    stopBtn.classList.add('hidden');
+                }
+            }
+
+            renderMessages() {
+                const container = document.getElementById('messages-list');
+                container.innerHTML = '';
+
+                this.currentMessages.forEach((msg, idx) => {
+                    const msgEl = document.createElement('div');
+                    msgEl.className = 'flex gap-4 justify-start';
+
+                    if (msg.role === 'user') {
+                        const isRTL = this.isArabicOrRTL(msg.content);
+                        msgEl.innerHTML = `
+                            <div class="max-w-[85%] sm:max-w-[75%] space-y-1.5 ml-auto">
+                                <div dir="${isRTL ? 'rtl' : 'ltr'}" class="glass-bubble-user text-white px-5 py-3.5 text-sm leading-relaxed">
+                                    ${msg.attachment ? `<div class="text-xs text-white font-mono bg-black/25 px-3 py-1.5 rounded-xl mb-2 flex items-center gap-1.5">📎 ${this.escapeHtml(msg.attachment.name)}</div>` : ''}
+                                    ${this.escapeHtml(msg.content)}
+                                </div>
+                                <div class="text-[10px] text-brand-muted text-right pr-2">
+                                    <span>${new Date(msg.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        const parsedContent = msg.pending 
+                            ? '<div class="flex items-center space-x-2.5 text-brand-bright"><span class="w-2.5 h-2.5 rounded-full bg-brand-bright animate-ping"></span><span class="animate-pulse text-xs font-semibold tracking-wide">Synthesizing response...</span></div>' 
+                            : marked.parse(msg.content);
+
+                        const isRTL = this.isArabicOrRTL(msg.content);
+                        const textDir = isRTL ? 'rtl' : 'ltr';
+
+                        msgEl.innerHTML = `
+                            <div class="flex gap-3.5 max-w-full w-full">
+                                <div class="w-9 h-9 rounded-2xl glass-icon-box flex items-center justify-center flex-shrink-0 text-brand-bright mt-0.5">
+                                    <svg class="w-4 h-4" viewBox="0 0 100 100" fill="none">
+                                        <ellipse cx="50" cy="50" rx="42" ry="14" stroke="currentColor" stroke-width="6" transform="rotate(0 50 50)" />
+                                        <ellipse cx="50" cy="50" rx="42" ry="14" stroke="currentColor" stroke-width="6" transform="rotate(60 50 50)" />
+                                        <ellipse cx="50" cy="50" rx="42" ry="14" stroke="currentColor" stroke-width="6" transform="rotate(120 50 50)" />
+                                        <circle cx="50" cy="50" r="12" fill="#FFFFFF"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1 min-w-0 space-y-2 glass-bubble-ai p-5">
+                                    <div class="prose prose-invert text-sm max-w-none leading-relaxed text-brand-text message-body" dir="${textDir}">
+                                        ${parsedContent}
+                                    </div>
+                                    ${!msg.pending ? `
+                                        <div class="flex items-center space-x-4 text-xs text-brand-muted pt-2.5 border-t border-brand-border/50">
+                                            <button data-action="copy-msg" data-idx="${idx}" class="hover:text-brand-bright flex items-center gap-1.5 transition font-medium"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy</button>
+                                            <button data-action="regen-msg" class="hover:text-brand-bright flex items-center gap-1.5 transition font-medium"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Regenerate</button>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    msgEl.querySelectorAll('[data-action]').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const action = btn.getAttribute('data-action');
+                            if (action === 'copy-msg') this.copyToClipboard(this.currentMessages[idx].content);
+                            if (action === 'regen-msg') this.regenerateResponse();
+                        });
+                    });
+
+                    container.appendChild(msgEl);
+                });
+
+                if (window.renderMathInElement) {
+                    renderMathInElement(container, {
+                        delimiters: [
+                            {left: '$$', right: '$$', display: true},
+                            {left: '$', right: '$', display: false},
+                            {left: '\\(', right: '\\)', display: false},
+                            {left: '\\[', right: '\\]', display: true}
+                        ],
+                        throwOnError: false
+                    });
+                }
+
+                lucide.createIcons();
+                this.scrollToBottom();
+            }
+
+            scrollToBottom() {
+                const workspace = document.getElementById('chat-workspace');
+                workspace.scrollTop = workspace.scrollHeight;
+            }
+
+            copyToClipboard(text) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        this.showToast('Copied to clipboard!');
+                    }).catch(() => {
+                        this.fallbackCopyText(text);
+                    });
+                } else {
+                    this.fallbackCopyText(text);
+                }
+            }
+
+            fallbackCopyText(text) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                document.body.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+                try {
+                    const successful = document.execCommand('copy');
+                    if (successful) {
+                        this.showToast('Copied to clipboard!');
+                    } else {
+                        this.showToast('Failed to copy text.', true);
+                    }
+                } catch (err) {
+                    this.showToast('Failed to copy text.', true);
+                }
+                document.body.removeChild(textarea);
+            }
+
+            regenerateResponse() {
+                if (this.currentMessages.length < 2) return;
+                if (this.currentMessages[this.currentMessages.length - 1].role === 'assistant') {
+                    this.currentMessages.pop();
+                }
+                this.executeGeminiRequest();
+            }
+
+            renderAttachmentChip() {
+                const preview = document.getElementById('attachment-preview');
+                if (!this.pendingFile) {
+                    preview.classList.add('hidden');
+                    preview.innerHTML = '';
+                    return;
+                }
+                preview.classList.remove('hidden');
+                preview.innerHTML = `
+                    <div class="inline-flex items-center space-x-2 glass-icon-box px-3.5 py-1.5 rounded-2xl text-xs text-brand-bright font-medium">
+                        <i data-lucide="image" class="w-3.5 h-3.5"></i>
+                        <span class="truncate max-w-xs">${this.escapeHtml(this.pendingFile.name)}</span>
+                        <button id="btn-remove-attachment" class="hover:text-red-400 p-0.5 transition"><i data-lucide="x" class="w-3 h-3"></i></button>
+                    </div>
+                `;
+                document.getElementById('btn-remove-attachment')?.addEventListener('click', () => this.clearAttachment());
+                lucide.createIcons();
+            }
+
+            clearAttachment() {
+                this.pendingFile = null;
+                const fileInput = document.getElementById('file-attachment');
+                if (fileInput) fileInput.value = '';
+                this.renderAttachmentChip();
+            }
+
+            handleFileUpload(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                if (!file.type.startsWith('image/')) {
+                    this.showToast('Please select an image file only.', true);
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    this.pendingFile = {
+                        name: file.name,
+                        mimeType: file.type,
+                        data: e.target.result
+                    };
+                    this.renderAttachmentChip();
+                };
+                reader.readAsDataURL(file);
+            }
+
+            initSpeechRecognition() {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                if (SpeechRecognition) {
+                    this.recognition = new SpeechRecognition();
+                    this.recognition.continuous = false;
+                    this.recognition.interimResults = false;
+                    this.recognition.onresult = (event) => {
+                        const transcript = event.results[0][0].transcript;
+                        const input = document.getElementById('message-input');
+                        input.value += (input.value ? ' ' : '') + transcript;
+                        document.getElementById('char-count').innerText = `${input.value.length} chars`;
+                        document.getElementById('voice-btn')?.classList.remove('animate-pulse-blue', 'text-brand-bright');
+                    };
+                    this.recognition.onerror = () => {
+                        document.getElementById('voice-btn')?.classList.remove('animate-pulse-blue', 'text-brand-bright');
+                    };
+                }
+            }
+
+            toggleVoiceInput() {
+                if (!this.recognition) {
+                    this.showToast('Speech recognition is not supported in your browser.', true);
+                    return;
+                }
+                const btn = document.getElementById('voice-btn');
+                btn.classList.add('animate-pulse-blue', 'text-brand-bright');
+                this.recognition.start();
+            }
+
+            openSettings() {
+                document.getElementById('settings-modal').classList.remove('hidden');
+                document.getElementById('api-key-input').value = this.apiKey;
+            }
+
+            closeSettings() {
+                document.getElementById('settings-modal').classList.add('hidden');
+            }
+
+            saveApiKey() {
+                const key = document.getElementById('api-key-input').value.trim();
+                this.apiKey = key;
+                localStorage.setItem('younova_gemini_key', key);
+
+                this.updateKeyStatusUI();
+                this.showToast('API key saved successfully.');
+                this.closeSettings();
+            }
+
+            removeApiKey() {
+                this.apiKey = '';
+                localStorage.removeItem('younova_gemini_key');
+                document.getElementById('api-key-input').value = '';
+                this.updateKeyStatusUI();
+                this.showToast('API key removed.');
+            }
+
+            async testApiConnection() {
+                const key = document.getElementById('api-key-input').value.trim() || this.apiKey;
+                const resultBox = document.getElementById('api-test-result');
+                resultBox.classList.remove('hidden', 'bg-green-950/40', 'border-green-800', 'text-green-300', 'bg-red-950/40', 'border-red-800', 'text-red-300');
+                resultBox.innerText = 'Testing connection...';
+
+                try {
+                    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${key}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ contents: [{ parts: [{ text: 'ping' }] }] })
+                    });
+
+                    if (res.ok) {
+                        resultBox.classList.add('bg-green-950/40', 'border-green-800', 'text-green-300');
+                        resultBox.innerText = '✓ Connection successful! Gemini API is working.';
+                    } else {
+                        const err = await res.json();
+                        throw new Error(err.error?.message || 'Connection failed');
+                    }
+                } catch (e) {
+                    resultBox.classList.add('bg-red-950/40', 'border-red-800', 'text-red-300');
+                    resultBox.innerText = `✕ ${e.message}`;
+                }
+            }
+
+            updateKeyStatusUI() {
+                const label = document.getElementById('key-status-label');
+                const keyStatusText = document.getElementById('key-status-text');
+
+                if (this.apiKey) {
+                    if (label) {
+                        label.innerText = 'Connected';
+                        label.className = 'text-[11px] text-emerald-400 font-semibold';
+                    }
+                    if (keyStatusText) keyStatusText.innerText = 'Key Set';
+                } else {
+                    if (label) {
+                        label.innerText = 'Not Configured';
+                        label.className = 'text-[11px] text-amber-400 font-semibold';
+                    }
+                    if (keyStatusText) keyStatusText.innerText = 'API Key';
+                }
+            }
+
+            toggleKeyVisibility() {
+                const input = document.getElementById('api-key-input');
+                input.type = input.type === 'password' ? 'text' : 'password';
+            }
+
+            isArabicOrRTL(text) {
+                if (!text) return false;
+                const rtlPattern = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+                return rtlPattern.test(text);
+            }
+
+            escapeHtml(str) {
+                if (!str) return '';
+                return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+            }
+        }
+
+        // Initialize App on DOM Content Loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            window.younova = new YounovaApp();
+        });
+    </script>
+</body>
+</html>
